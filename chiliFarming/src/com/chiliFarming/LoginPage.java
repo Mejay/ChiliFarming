@@ -56,36 +56,101 @@ public class LoginPage {
 		frmTheDevelopers.setTitle("THE DEVELOPERS");
 		frmTheDevelopers.getContentPane().setBackground(new Color(255, 255, 255));
 		frmTheDevelopers.setBounds(100, 100, 700, 430);
+		frmTheDevelopers.setLocationRelativeTo(null);
 		frmTheDevelopers.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frmTheDevelopers.getContentPane().setLayout(null);
 		
 		JLabel EnterNameLabel = new JLabel("Name");
-		EnterNameLabel.setBounds(332, 115, 70, 14);
+		EnterNameLabel.setBounds(322, 140, 70, 14);
 		frmTheDevelopers.getContentPane().add(EnterNameLabel);
 		
 		EnterNametextField = new JTextField();
-		EnterNametextField.setBounds(411, 112, 258, 20);
+		EnterNametextField.setBounds(401, 137, 258, 20);
 		frmTheDevelopers.getContentPane().add(EnterNametextField);
 		EnterNametextField.setColumns(10);
 		
 		JLabel EnterPasswordLabel = new JLabel("Password");
-		EnterPasswordLabel.setBounds(332, 140, 80, 14);
+		EnterPasswordLabel.setBounds(322, 165, 80, 14);
 		EnterPasswordLabel.setHorizontalAlignment(SwingConstants.LEFT);
 		frmTheDevelopers.getContentPane().add(EnterPasswordLabel);
 		
 		EnterpasswordField = new JPasswordField();
-		EnterpasswordField.setBounds(411, 137, 258, 20);
+		EnterpasswordField.setBounds(401, 162, 258, 20);
 		frmTheDevelopers.getContentPane().add(EnterpasswordField);
 		
 		ForgotPasswordLabel = new JLabel("Forgot Password?");
-		ForgotPasswordLabel.setBounds(332, 210, 111, 14);
+		ForgotPasswordLabel.setBounds(469, 239, 111, 14);
+		
+		// Normal style
+		ForgotPasswordLabel.setForeground(Color.BLUE);
+		ForgotPasswordLabel.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+
+		ForgotPasswordLabel.addMouseListener(new java.awt.event.MouseAdapter() {
+
+		    // Hover effect
+		    public void mouseEntered(java.awt.event.MouseEvent evt) {
+		        ForgotPasswordLabel.setForeground(Color.RED); // highlight color
+		    }
+
+		    public void mouseExited(java.awt.event.MouseEvent evt) {
+		        ForgotPasswordLabel.setForeground(Color.BLUE); // normal color
+		    }
+
+		    // Click action
+		    public void mouseClicked(java.awt.event.MouseEvent evt) {
+		        frmTheDevelopers.dispose(); // close current login page
+		        new RegistrationPage().setVisible(true); // open registration page
+		    }
+		});
+		
 		frmTheDevelopers.getContentPane().add(ForgotPasswordLabel);
 		
 		RegisterLabel = new JLabel("Register");
-		RegisterLabel.setBounds(332, 235, 111, 14);
+		RegisterLabel.setBounds(489, 264, 111, 14);
+		
+		// Normal style
+		RegisterLabel.setForeground(Color.BLUE);
+		RegisterLabel.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+
+		RegisterLabel.addMouseListener(new java.awt.event.MouseAdapter() {
+
+		    // Hover effect
+		    public void mouseEntered(java.awt.event.MouseEvent evt) {
+		    	RegisterLabel.setForeground(Color.RED); // highlight color
+		    }
+
+		    public void mouseExited(java.awt.event.MouseEvent evt) {
+		    	RegisterLabel.setForeground(Color.BLUE); // normal color
+		    }
+
+		    // Click action
+		    public void mouseClicked(java.awt.event.MouseEvent evt) {
+		        frmTheDevelopers.dispose(); // close current login page
+		        new RegistrationPage().setVisible(true); // open registration page
+		    }
+		});
+
 		frmTheDevelopers.getContentPane().add(RegisterLabel);
 		
 		JButton LogInButton = new JButton("Log In");
+		
+		// Default button color
+		LogInButton.setBackground(new Color(240, 240, 240));
+		LogInButton.setFocusPainted(false);
+		LogInButton.setBorderPainted(true);
+		LogInButton.setOpaque(true);
+
+		// Hover effect
+		LogInButton.addMouseListener(new java.awt.event.MouseAdapter() {
+		    public void mouseEntered(java.awt.event.MouseEvent evt) {
+		        LogInButton.setBackground(new Color(100, 200, 100)); // green hover
+		    }
+
+		    public void mouseExited(java.awt.event.MouseEvent evt) {
+		        LogInButton.setBackground(new Color(240, 240, 240)); // normal color
+		    }
+		});
+		
 		LogInButton.addActionListener(new ActionListener() {
 		    public void actionPerformed(ActionEvent e) {
 
@@ -102,21 +167,13 @@ public class LoginPage {
 		        }
 		    }
 		});
-		LogInButton.setBounds(412, 168, 104, 22);
+		LogInButton.setBounds(402, 193, 104, 22);
 		frmTheDevelopers.getContentPane().add(LogInButton);
 		
 		// 👇 THIS LINE MAKES ENTER KEY WORK
 		frmTheDevelopers.getRootPane().setDefaultButton(LogInButton);
 
-		// Load original close icon image
-		ImageIcon closeicon = new ImageIcon("E:\\Business\\Chili Farming\\Button\\CloseButton.jpg");
-
-		// Resize to match button size
-		Image closeimg = closeicon.getImage();
-		Image closeresizedImg = closeimg.getScaledInstance(30, 25, Image.SCALE_SMOOTH);
-		ImageIcon closeresizedIcon = new ImageIcon(closeresizedImg);
-		
-		
+				
 		JPanel TitleBarpanel = new JPanel();
 		TitleBarpanel.setBackground(new Color(70, 86, 41));
 		TitleBarpanel.setBounds(0, 0, 700, 39);
@@ -133,11 +190,11 @@ public class LoginPage {
 
 		
 		JButton MinimizeButton = new JButton("");
-		MinimizeButton.setBounds(620, 0, 36, 39);
+		MinimizeButton.setBounds(612, 0, 44, 39);
 		TitleBarpanel.add(MinimizeButton);
 
-		         // Set icon
-		         MinimizeButton.setIcon(minresizedIcon);
+		        // Set Icon
+		        MinimizeButton.setIcon(minresizedIcon);
 
 		        // Action = minimize window
 		        MinimizeButton.addActionListener(new ActionListener() {
@@ -162,13 +219,22 @@ public class LoginPage {
 		            }
 		        });
 		        
+	    // Load original close icon image
+		ImageIcon closeicon = new ImageIcon("E:\\Business\\Chili Farming\\Button\\CloseButton.jpg");
+
+		// Resize to match button size
+		Image closeimg = closeicon.getImage();
+		Image closeresizedImg = closeimg.getScaledInstance(30, 25, Image.SCALE_SMOOTH);
+		ImageIcon closeresizedIcon = new ImageIcon(closeresizedImg);		        
+		        
 		JButton XButton = new JButton("");
 		XButton.setBounds(656, 0, 44, 39);
 		TitleBarpanel.add(XButton);
 		
-				// Set resized icon
+		        // Set Icon
 				XButton.setIcon(closeresizedIcon);
-				XButton.setForeground(new Color(255, 0, 0));
+				
+				// Action = Close Window
 				XButton.addActionListener(new ActionListener() {
 				    public void actionPerformed(ActionEvent e) {
 				        frmTheDevelopers.dispose();

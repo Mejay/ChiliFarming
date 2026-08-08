@@ -1,23 +1,43 @@
 package com.chiliFarming;
 
+import java.awt.Color;
 import java.awt.EventQueue;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+import com.chiliFarmingHelperClass.AppIcon;
+import com.chiliFarmingHelperClass.DatabaseConnection;
+import com.chiliFarmingHelperClass.HoverEffectHelper;
+import com.chiliFarmingHelperClass.WindowButtons;
 import javax.swing.JTextField;
-import java.awt.Image;
-import java.awt.Color;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
+import javax.swing.ButtonGroup;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JRadioButton;
+import javax.swing.JSpinner;
+import javax.swing.SpinnerDateModel;
+import com.chiliFarmingHelperClass.TitleBar;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.Date;
+import javax.swing.JPasswordField;
+import com.chiliFarmingHelperClass.ShowPasswordHelper;
+import java.sql.ResultSet;
 
 public class RegistrationPage extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-	private JTextField txtGigilMoko;
-	private int xMouse, yMouse;
+	private JTextField EnterFirstNametextField;
+	private JTextField EnterMiddleNametextField;
+	private JTextField EnterLastNametextField;
+	private JTextField EnterPhonetextField;
+	private JTextField EnterEmailtextField;
+	private JTextField EnterAddresstextField;
+	private JTextField EnterUserNametextField;
+	private JPasswordField EnterpasswordField;
+
 
 	/**
 	 * Launch the application.
@@ -48,112 +68,327 @@ public class RegistrationPage extends JFrame {
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 		
-		txtGigilMoko = new JTextField();
-		txtGigilMoko.setBounds(124, 49, 180, 20);
-		txtGigilMoko.setText("NICE TRY GIGIL MOKO");
-		contentPane.add(txtGigilMoko);
-		txtGigilMoko.setColumns(10);
+///////////////////////////////////////////////////////////////////////////////////	
+		//AppIcon
+		setIconImage(AppIcon.getAppIcon());
 		
-		JPanel TitleBarpanel = new JPanel();
-		TitleBarpanel.setBackground(new Color(70, 86, 41));
+///////////////////////////////////////////////////////////////////////////////////	
+		JPanel TitleBarpanel = TitleBar.create(this);
 		TitleBarpanel.setBounds(0, 0, 450, 39);
 		contentPane.add(TitleBarpanel);
-		TitleBarpanel.setLayout(null);
-
-		// Store mouse click position
-		TitleBarpanel.addMouseListener(new java.awt.event.MouseAdapter() {
-		    public void mousePressed(java.awt.event.MouseEvent evt) {
-		        xMouse = evt.getX();
-		        yMouse = evt.getY();
-		    }
-		});
-
-		// Move frame while dragging
-		TitleBarpanel.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
-		    public void mouseDragged(java.awt.event.MouseEvent evt) {
-		        int x = evt.getXOnScreen();
-		        int y = evt.getYOnScreen();
-
-		        setLocation(x - xMouse, y - yMouse);
-		    }
-		});
 		
-		// Load original close icon image
-		ImageIcon closeicon = new ImageIcon("E:\\Business\\Chili Farming\\Button\\CloseButton.jpg");
-
-		// Resize to match button size
-		Image closeimg = closeicon.getImage();
-		Image closeresizedImg = closeimg.getScaledInstance(30, 25, Image.SCALE_SMOOTH);
-		ImageIcon closeresizedIcon = new ImageIcon(closeresizedImg);
-		
-		JButton XButton = new JButton("");
-		XButton.setBounds(403, 0, 47, 39);
+///////////////////////////////////////////////////////////////////////////////////	
+		JButton XButton = WindowButtons.createCloseButton(this);
+		XButton.setBounds(403, 0, 44, 39);
 		TitleBarpanel.add(XButton);
-		
-		// Set Icon
-		XButton.setIcon(closeresizedIcon);
 
-		// Action = Close Window
-		XButton.addActionListener(new ActionListener() {
-		    public void actionPerformed(ActionEvent e) {
-		    	dispose();
-		    }
-		});
-		
-		XButton.setFocusPainted(false);
-		XButton.setBorderPainted(false);
-		XButton.setContentAreaFilled(true);
-		XButton.setBackground(new Color(70, 86, 41)); // normal title bar color
-		
-		// Load original close icon image
-		ImageIcon minimizeIcon = new ImageIcon("E:\\Business\\Chili Farming\\Button\\Minimize.jpg");
-
-		// Resize to match button size
-		Image minimg = minimizeIcon.getImage();
-		Image minresizedImg = minimg.getScaledInstance(30, 25, Image.SCALE_SMOOTH);
-		ImageIcon minresizedIcon = new ImageIcon(minresizedImg);
-	
-		JButton MinimizeButton = new JButton("");
-		MinimizeButton.setBounds(367, 0, 36, 39);
+///////////////////////////////////////////////////////////////////////////////////	
+		JButton MinimizeButton = WindowButtons.createMinimizeButton(this);
+		MinimizeButton.setBounds(357, 0, 44, 39);
 		TitleBarpanel.add(MinimizeButton);
 				
-				// Set Icon
-				MinimizeButton.setIcon(minresizedIcon);
-						        
-				// Action = minimize window
-				MinimizeButton.addActionListener(new ActionListener() {
-						   public void actionPerformed(ActionEvent e) {
-						        setState(JFrame.ICONIFIED);
-				    }
-			    });
-						        		        
-			    MinimizeButton.setFocusPainted(false);
-				MinimizeButton.setBorderPainted(false);
-				MinimizeButton.setContentAreaFilled(true);
-				MinimizeButton.setBackground(new Color(70, 86, 41)); // normal title bar color
-						        		                
-				MinimizeButton.addMouseListener(new java.awt.event.MouseAdapter() {
-						        		                
-						   public void mouseEntered(java.awt.event.MouseEvent evt) {
-						       MinimizeButton.setBackground(Color.RED); // hover = red
-						   }
-						        		                
-						   public void mouseExited(java.awt.event.MouseEvent evt) {
-						       MinimizeButton.setBackground(new Color(70, 86, 41)); // normal color
-						        		                		            }
-				});
+///////////////////////////////////////////////////////////////////////////////////	
+		JLabel UserNameLabel = new JLabel("User Name");
+		UserNameLabel.setBounds(87, 108, 77, 14);
+		contentPane.add(UserNameLabel);
+		
+///////////////////////////////////////////////////////////////////////////////////	
+		EnterUserNametextField = new JTextField();
+		EnterUserNametextField.setColumns(10);
+		EnterUserNametextField.setBounds(174, 105, 180, 20);
+		contentPane.add(EnterUserNametextField);
 
-		XButton.addMouseListener(new java.awt.event.MouseAdapter() {
+///////////////////////////////////////////////////////////////////////////////////	
+		JLabel PasswordLabel = new JLabel("Password");
+		PasswordLabel.setBounds(87, 136, 77, 14);
+		contentPane.add(PasswordLabel);
+	
+///////////////////////////////////////////////////////////////////////////////////	
+		EnterpasswordField = new JPasswordField();
+		EnterpasswordField.setBounds(174, 133, 180, 20);
+		contentPane.add(EnterpasswordField);
 
-		    public void mouseEntered(java.awt.event.MouseEvent evt) {
-		        XButton.setBackground(Color.RED); // hover = red
+///////////////////////////////////////////////////////////////////////////////////	
+		JButton EyeButton = ShowPasswordHelper.createEyeButton(EnterpasswordField);
+		EyeButton.setBounds(360, 130, 30, 30);
+		contentPane.add(EyeButton);
+		
+///////////////////////////////////////////////////////////////////////////////////	
+		JLabel FirstNameLabel = new JLabel("First Name");
+		FirstNameLabel.setBounds(87, 164, 77, 14);
+		contentPane.add(FirstNameLabel);
+	
+///////////////////////////////////////////////////////////////////////////////////	
+		EnterFirstNametextField = new JTextField();
+		EnterFirstNametextField.setBounds(174, 161, 180, 20);
+		contentPane.add(EnterFirstNametextField);
+		EnterFirstNametextField.setColumns(10);
+	
+///////////////////////////////////////////////////////////////////////////////////	
+		JLabel MiddleNameLabel = new JLabel("Middle Name");
+		MiddleNameLabel.setBounds(87, 192, 77, 14);
+		contentPane.add(MiddleNameLabel);
+	
+///////////////////////////////////////////////////////////////////////////////////	
+		EnterMiddleNametextField = new JTextField();
+		EnterMiddleNametextField.setColumns(10);
+		EnterMiddleNametextField.setBounds(174, 189, 180, 20);
+		contentPane.add(EnterMiddleNametextField);
+
+///////////////////////////////////////////////////////////////////////////////////	
+		JLabel LastNameLabel = new JLabel("Last Name");
+		LastNameLabel.setBounds(87, 220, 77, 14);
+		contentPane.add(LastNameLabel);
+	
+///////////////////////////////////////////////////////////////////////////////////	
+		EnterLastNametextField = new JTextField();
+		EnterLastNametextField.setColumns(10);
+		EnterLastNametextField.setBounds(174, 217, 180, 20);
+		contentPane.add(EnterLastNametextField);
+	
+///////////////////////////////////////////////////////////////////////////////////	
+		JLabel GenderLabel = new JLabel("Gender");
+		GenderLabel.setBounds(87, 269, 48, 14);
+		contentPane.add(GenderLabel);
+	
+///////////////////////////////////////////////////////////////////////////////////	
+		JRadioButton MaleRadioButton = new JRadioButton("Male");
+		MaleRadioButton.setSelected(true);
+		MaleRadioButton.setBounds(174, 265, 71, 22);
+		contentPane.add(MaleRadioButton);
+	
+///////////////////////////////////////////////////////////////////////////////////	
+		JRadioButton FemaleRadioButton = new JRadioButton("Female");
+		FemaleRadioButton.setBounds(295, 265, 84, 22);
+		contentPane.add(FemaleRadioButton);
+
+///////////////////////////////////////////////////////////////////////////////////	
+		ButtonGroup genderGroup = new ButtonGroup();
+		genderGroup.add(MaleRadioButton);
+		genderGroup.add(FemaleRadioButton);
+
+///////////////////////////////////////////////////////////////////////////////////	
+		JSpinner BirthDateSpinner = new JSpinner(
+			    new SpinnerDateModel()
+			);
+			BirthDateSpinner.setBounds(174, 330, 180, 22);
+			JSpinner.DateEditor editor =  new JSpinner.DateEditor(BirthDateSpinner, "MM/dd/yyyy");
+			BirthDateSpinner.setEditor(editor);
+			contentPane.add(BirthDateSpinner);
+			
+///////////////////////////////////////////////////////////////////////////////////	
+	    JLabel BirthDateLabel = new JLabel("Birth Date");
+		BirthDateLabel.setBounds(87, 334, 59, 14);
+		contentPane.add(BirthDateLabel);
+	
+///////////////////////////////////////////////////////////////////////////////////	
+		JLabel MMDDYYYYLabel = new JLabel("MM/DD/YYYY");
+		MMDDYYYYLabel.setBounds(174, 305, 84, 14);
+		contentPane.add(MMDDYYYYLabel);
+	
+///////////////////////////////////////////////////////////////////////////////////	
+		JLabel PhoneLabel = new JLabel("Phone");
+		PhoneLabel.setBounds(87, 366, 48, 14);
+		contentPane.add(PhoneLabel);
+	
+///////////////////////////////////////////////////////////////////////////////////	
+		EnterPhonetextField = new JTextField();
+		EnterPhonetextField.setBounds(174, 363, 180, 20);
+		contentPane.add(EnterPhonetextField);
+		EnterPhonetextField.setColumns(10);
+	
+///////////////////////////////////////////////////////////////////////////////////	
+		JLabel EmailLabel = new JLabel("Email");
+		EmailLabel.setBounds(87, 397, 48, 14);
+		contentPane.add(EmailLabel);
+	
+///////////////////////////////////////////////////////////////////////////////////	
+		EnterEmailtextField = new JTextField();
+		EnterEmailtextField.setBounds(174, 394, 180, 20);
+		contentPane.add(EnterEmailtextField);
+		EnterEmailtextField.setColumns(10);
+	
+///////////////////////////////////////////////////////////////////////////////////	
+		JLabel AddressLabel = new JLabel("Address");
+		AddressLabel.setBounds(87, 428, 59, 14);
+		contentPane.add(AddressLabel);
+	
+///////////////////////////////////////////////////////////////////////////////////	
+		EnterAddresstextField = new JTextField();
+		EnterAddresstextField.setBounds(174, 425, 180, 20);
+		contentPane.add(EnterAddresstextField);
+		EnterAddresstextField.setColumns(10);
+	
+///////////////////////////////////////////////////////////////////////////////////	
+		JButton SubmitButton = new JButton("Submit");
+		SubmitButton.setBounds(183, 456, 88, 22);
+		contentPane.add(SubmitButton);
+		
+		// 👇 THIS LINE MAKES ENTER KEY WORK
+		getRootPane().setDefaultButton(SubmitButton);		
+		
+		// Hover effect
+		HoverEffectHelper.applyGreenHover(
+		        SubmitButton,
+		        new Color(240,240,240),
+		        new Color(100,200,100));
+		SubmitButton.addActionListener(e -> {
+
+		    try {
+
+		        Connection conn = DatabaseConnection.getConnection();
+
+		        // ==========================
+		        // Validate Required Fields
+		        // ==========================
+
+		        StringBuilder errors = new StringBuilder();
+
+		        if (EnterUserNametextField.getText().trim().isEmpty())
+		            errors.append("• Username is required.\n");
+
+		        if (EnterpasswordField.getPassword().length == 0)
+		            errors.append("• Password is required.\n");
+
+		        if (EnterFirstNametextField.getText().trim().isEmpty())
+		            errors.append("• First Name is required.\n");
+
+		        if (EnterLastNametextField.getText().trim().isEmpty())
+		            errors.append("• Last Name is required.\n");
+
+		        if (EnterPhonetextField.getText().trim().isEmpty())
+		            errors.append("• Phone Number is required.\n");
+
+		        if (EnterEmailtextField.getText().trim().isEmpty())
+		            errors.append("• Email is required.\n");
+
+		        if (EnterAddresstextField.getText().trim().isEmpty())
+		            errors.append("• Address is required.\n");
+
+		        if (errors.length() > 0) {
+
+		            JOptionPane.showMessageDialog(
+		                    this,
+		                    "Please complete the following fields:\n\n" + errors,
+		                    "Missing Information",
+		                    JOptionPane.WARNING_MESSAGE);
+
+		            conn.close();
+		            return;
+		        }
+
+		        // ==========================
+		        // Check Duplicate Username
+		        // ==========================
+
+		        StringBuilder duplicateErrors = new StringBuilder();
+
+		        PreparedStatement checkUser = conn.prepareStatement(
+		                "SELECT * FROM users WHERE username = ?");
+
+		        checkUser.setString(1,
+		                EnterUserNametextField.getText().trim());
+
+		        ResultSet rsUser = checkUser.executeQuery();
+
+		        if (rsUser.next()) {
+		            duplicateErrors.append("• Username already exists.\n");
+		        }
+
+		        rsUser.close();
+		        checkUser.close();
+
+		        // ==========================
+		        // Check Duplicate Email
+		        // ==========================
+
+		        PreparedStatement checkEmail = conn.prepareStatement(
+		                "SELECT * FROM users WHERE email = ?");
+
+		        checkEmail.setString(1,
+		                EnterEmailtextField.getText().trim());
+
+		        ResultSet rsEmail = checkEmail.executeQuery();
+
+		        if (rsEmail.next()) {
+		            duplicateErrors.append("• Email is already registered.\n");
+		        }
+
+		        rsEmail.close();
+		        checkEmail.close();
+
+		        // ==========================
+		        // Show Duplicate Errors
+		        // ==========================
+
+		        if (duplicateErrors.length() > 0) {
+
+		            JOptionPane.showMessageDialog(
+		                    this,
+		                    "Please fix the following:\n\n" + duplicateErrors,
+		                    "Duplicate Information",
+		                    JOptionPane.WARNING_MESSAGE);
+
+		            conn.close();
+		            return;
+		        }
+
+		        // ==========================
+		        // Insert User
+		        // ==========================
+
+		        String sql =
+		                "INSERT INTO users "
+		                + "(first_name, middle_name, last_name, gender, birth_date, phone, email, address, username, password) "
+		                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+		        PreparedStatement pst = conn.prepareStatement(sql);
+
+		        pst.setString(1, EnterFirstNametextField.getText());
+		        pst.setString(2, EnterMiddleNametextField.getText());
+		        pst.setString(3, EnterLastNametextField.getText());
+
+		        String gender = MaleRadioButton.isSelected()
+		                ? "Male"
+		                : "Female";
+
+		        pst.setString(4, gender);
+
+		        java.util.Date utilDate =
+		                (java.util.Date) BirthDateSpinner.getValue();
+
+		        pst.setDate(5, new Date(utilDate.getTime()));
+
+		        pst.setString(6, EnterPhonetextField.getText());
+		        pst.setString(7, EnterEmailtextField.getText());
+		        pst.setString(8, EnterAddresstextField.getText());
+		        pst.setString(9, EnterUserNametextField.getText());
+		        pst.setString(10, new String(EnterpasswordField.getPassword()));
+
+		        pst.executeUpdate();
+
+		        JOptionPane.showMessageDialog(
+		                this,
+		                "Registration Successful!");
+
+		        pst.close();
+		        conn.close();
+
+		    	dispose(); // ✅ close login window
+		    	LoginPage login = new LoginPage();
+		    	login.showWindow(); // open Login page
+		    	
+		    } catch (Exception ex) {
+
+		        ex.printStackTrace();
+
+		        JOptionPane.showMessageDialog(
+		                this,
+		                "Error: " + ex.getMessage(),
+		                "Database Error",
+		                JOptionPane.ERROR_MESSAGE);
 		    }
-
-		    public void mouseExited(java.awt.event.MouseEvent evt) {
-		        XButton.setBackground(new Color(70, 86, 41)); // normal color
-		    }
-		});		
-
-
+		});
+		
 	}
 }

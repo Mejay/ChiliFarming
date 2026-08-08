@@ -4,25 +4,36 @@ import java.awt.EventQueue;
 import javax.swing.JFrame;
 import javax.swing.JTextField;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import javax.swing.SwingConstants;
+import com.chiliFarmingHelperClass.AppIcon;
+import com.chiliFarmingHelperClass.ShowPasswordHelper;
+import com.chiliFarmingHelperClass.WindowButtons;
 import javax.swing.ImageIcon;
 import java.awt.Color;
 import javax.swing.JButton;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
-import java.awt.Image;
 import javax.swing.JPanel;
+import com.chiliFarmingHelperClass.TitleBar;
+import com.chiliFarmingHelperClass.HoverEffectHelper;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import com.chiliFarmingHelperClass.DatabaseConnection;
 
 public class LoginPage {
+	
+	public void showWindow() {
+	    frmTheDevelopers.setVisible(true);
+	}
 
 	private JFrame frmTheDevelopers;
-	private JTextField EnterNametextField;
-	private JPasswordField EnterpasswordField;
+	private JTextField EnterUserNametextField;
+	private JPasswordField EnterPasswordField;
 	private JLabel LoginPageBackgroundPictureLabel;
 	private JLabel ForgotPasswordLabel;
 	private JLabel RegisterLabel;
-	private int xMouse, yMouse;
+	
 
 	/**
 	 * Launch the application.
@@ -50,6 +61,8 @@ public class LoginPage {
 	/**
 	 * Initialize the contents of the frame.
 	 */
+	
+
 	private void initialize() {
 		frmTheDevelopers = new JFrame();
 		frmTheDevelopers.setUndecorated(true);
@@ -60,79 +73,125 @@ public class LoginPage {
 		frmTheDevelopers.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frmTheDevelopers.getContentPane().setLayout(null);
 		
-		JLabel EnterNameLabel = new JLabel("Name");
-		EnterNameLabel.setBounds(322, 140, 70, 14);
-		frmTheDevelopers.getContentPane().add(EnterNameLabel);
+///////////////////////////////////////////////////////////////////////////////////		
+		JLabel EnterUserNameLabel = new JLabel("User Name");
+		EnterUserNameLabel.setBounds(322, 140, 70, 14);
+		frmTheDevelopers.getContentPane().add(EnterUserNameLabel);
 		
-		EnterNametextField = new JTextField();
-		EnterNametextField.setBounds(401, 137, 258, 20);
-		frmTheDevelopers.getContentPane().add(EnterNametextField);
-		EnterNametextField.setColumns(10);
-		
+///////////////////////////////////////////////////////////////////////////////////
+		//for hint text
+		EnterUserNametextField = new JTextField("Enter your username here");
+		EnterUserNametextField.setHorizontalAlignment(JTextField.CENTER);
+		EnterUserNametextField.setForeground(Color.GRAY);
+		EnterUserNametextField.setBounds(401, 137, 245, 20);
+		frmTheDevelopers.getContentPane().add(EnterUserNametextField);
+		EnterUserNametextField.setColumns(10);
+		EnterUserNametextField.addFocusListener(new java.awt.event.FocusAdapter() {
+
+		    public void focusGained(java.awt.event.FocusEvent e) {
+		        if (EnterUserNametextField.getText().equals("Enter your username here")) {
+		            EnterUserNametextField.setText("");
+		            EnterUserNametextField.setForeground(Color.BLACK);
+		            EnterUserNametextField.setHorizontalAlignment(JTextField.LEFT);
+		        }
+		    }
+
+		    public void focusLost(java.awt.event.FocusEvent e) {
+		        if (EnterUserNametextField.getText().isEmpty()) {
+		        	EnterUserNametextField.setText("Enter your username here");
+		        	EnterUserNametextField.setForeground(Color.GRAY);
+		        	EnterUserNametextField.setHorizontalAlignment(JTextField.CENTER);
+		        }
+		    }
+		    
+		});
+
+///////////////////////////////////////////////////////////////////////////////////		
 		JLabel EnterPasswordLabel = new JLabel("Password");
 		EnterPasswordLabel.setBounds(322, 165, 80, 14);
 		EnterPasswordLabel.setHorizontalAlignment(SwingConstants.LEFT);
 		frmTheDevelopers.getContentPane().add(EnterPasswordLabel);
+
+///////////////////////////////////////////////////////////////////////////////////
+		//for hint text
+		EnterPasswordField = new JPasswordField("Enter your password here");
+		EnterPasswordField.setHorizontalAlignment(JTextField.CENTER);
+		EnterPasswordField.setForeground(Color.GRAY);
 		
-		EnterpasswordField = new JPasswordField();
-		EnterpasswordField.setBounds(401, 162, 258, 20);
-		frmTheDevelopers.getContentPane().add(EnterpasswordField);
+		// Show placeholder text instead of stars
+		EnterPasswordField.setEchoChar((char) 0);
+		EnterPasswordField.setBounds(401, 162, 245, 20);
+		frmTheDevelopers.getContentPane().add(EnterPasswordField);
+		EnterPasswordField.addFocusListener(new java.awt.event.FocusAdapter() {
+
+		    public void focusGained(java.awt.event.FocusEvent e) {
+		    	String password = new String(EnterPasswordField.getPassword());
+
+		        if (password.equals("Enter your password here")) {
+		            EnterPasswordField.setText("");
+		            EnterPasswordField.setForeground(Color.BLACK);
+		            EnterPasswordField.setHorizontalAlignment(JTextField.LEFT);
+		            EnterPasswordField.setEchoChar('*');
+		        }
+		    }
+
+		    public void focusLost(java.awt.event.FocusEvent e) {
+		    	String password = new String(EnterPasswordField.getPassword());
+
+		        if (password.isEmpty()) {
+		            EnterPasswordField.setText("Enter your password here");
+		            EnterPasswordField.setForeground(Color.GRAY);
+		            EnterPasswordField.setHorizontalAlignment(JTextField.CENTER);
+		            EnterPasswordField.setEchoChar((char) 0);
+		        }
+		    }
+		});
 		
+///////////////////////////////////////////////////////////////////////////////////	
+		JButton eyeButton = ShowPasswordHelper.createEyeButton(EnterPasswordField);
+		eyeButton.setBounds(640, 162, 35, 25);
+		frmTheDevelopers.getContentPane().add(eyeButton);
+		
+///////////////////////////////////////////////////////////////////////////////////	
 		ForgotPasswordLabel = new JLabel("Forgot Password?");
 		ForgotPasswordLabel.setBounds(469, 239, 111, 14);
+		frmTheDevelopers.getContentPane().add(ForgotPasswordLabel);
 		
 		// Normal style
 		ForgotPasswordLabel.setForeground(Color.BLUE);
 		ForgotPasswordLabel.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-
+		
+		// Hover effect
+		HoverEffectHelper.applyblueToRedHover(ForgotPasswordLabel);
 		ForgotPasswordLabel.addMouseListener(new java.awt.event.MouseAdapter() {
-
-		    // Hover effect
-		    public void mouseEntered(java.awt.event.MouseEvent evt) {
-		        ForgotPasswordLabel.setForeground(Color.RED); // highlight color
-		    }
-
-		    public void mouseExited(java.awt.event.MouseEvent evt) {
-		        ForgotPasswordLabel.setForeground(Color.BLUE); // normal color
-		    }
-
 		    // Click action
 		    public void mouseClicked(java.awt.event.MouseEvent evt) {
 		        frmTheDevelopers.dispose(); // close current login page
-		        new RegistrationPage().setVisible(true); // open registration page
+		        new ForgotPasswordPage().setVisible(true); // open registration page
 		    }
 		});
 		
-		frmTheDevelopers.getContentPane().add(ForgotPasswordLabel);
-		
+///////////////////////////////////////////////////////////////////////////////////	
 		RegisterLabel = new JLabel("Register");
 		RegisterLabel.setBounds(489, 264, 111, 14);
+		frmTheDevelopers.getContentPane().add(RegisterLabel);
 		
 		// Normal style
 		RegisterLabel.setForeground(Color.BLUE);
 		RegisterLabel.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-
+		
+		// Hover effect
+		HoverEffectHelper.applyblueToRedHover(RegisterLabel);
 		RegisterLabel.addMouseListener(new java.awt.event.MouseAdapter() {
-
-		    // Hover effect
-		    public void mouseEntered(java.awt.event.MouseEvent evt) {
-		    	RegisterLabel.setForeground(Color.RED); // highlight color
-		    }
-
-		    public void mouseExited(java.awt.event.MouseEvent evt) {
-		    	RegisterLabel.setForeground(Color.BLUE); // normal color
-		    }
-
-		    // Click action
 		    public void mouseClicked(java.awt.event.MouseEvent evt) {
 		        frmTheDevelopers.dispose(); // close current login page
-		        new RegistrationPage().setVisible(true); // open registration page
+		        new AreYouAnAdministratorPage().setVisible(true); // open registration page
 		    }
 		});
-
-		frmTheDevelopers.getContentPane().add(RegisterLabel);
 		
+///////////////////////////////////////////////////////////////////////////////////	
 		JButton LogInButton = new JButton("Log In");
+		frmTheDevelopers.getContentPane().add(LogInButton);
 		
 		// Default button color
 		LogInButton.setBackground(new Color(240, 240, 240));
@@ -141,143 +200,113 @@ public class LoginPage {
 		LogInButton.setOpaque(true);
 
 		// Hover effect
-		LogInButton.addMouseListener(new java.awt.event.MouseAdapter() {
-		    public void mouseEntered(java.awt.event.MouseEvent evt) {
-		        LogInButton.setBackground(new Color(100, 200, 100)); // green hover
-		    }
-
-		    public void mouseExited(java.awt.event.MouseEvent evt) {
-		        LogInButton.setBackground(new Color(240, 240, 240)); // normal color
-		    }
-		});
+		HoverEffectHelper.applyGreenHover(
+		        LogInButton,
+		        new Color(240,240,240),
+		        new Color(100,200,100));
 		
-		LogInButton.addActionListener(new ActionListener() {
-		    public void actionPerformed(ActionEvent e) {
+		LogInButton.addActionListener(e -> {
 
-		        String username = EnterNametextField.getText();
-		        String password = new String(EnterpasswordField.getPassword());
+		    String username = EnterUserNametextField.getText().trim();
+		    String password = new String(EnterPasswordField.getPassword());
 
-		        // Example credentials
-		        if (username.equals("admin") && password.equals("1234")) {
-		            javax.swing.JOptionPane.showMessageDialog(null, "Login Successful!");
-		            frmTheDevelopers.dispose(); // ✅ close login window
-		            new RegistrationPage().setVisible(true); // ✅ open next page
-		        } else {
-		            javax.swing.JOptionPane.showMessageDialog(null, "Invalid username or password!", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
-		        }
+		    // ==========================================
+		    // Master Administrator Account
+		    // ==========================================
+		    if (username.equals("admin") && password.equals("1234")) {
+
+		        JOptionPane.showMessageDialog(
+		                frmTheDevelopers,
+		                "Welcome Administrator!");
+
+		        frmTheDevelopers.dispose();
+		        new DashboardPage().setVisible(true);
+
+		        return;
 		    }
-		});
-		LogInButton.setBounds(402, 193, 104, 22);
-		frmTheDevelopers.getContentPane().add(LogInButton);
+
+		    // ==========================================
+		    // Database Login
+		    // ==========================================
+		    try {
+
+		        Connection conn = DatabaseConnection.getConnection();
+
+		        String sql =
+		                "SELECT * FROM users WHERE username = ? AND password = ?";
+
+		        PreparedStatement pst = conn.prepareStatement(sql);
+
+		        pst.setString(1, username);
+		        pst.setString(2, password);
+
+		        ResultSet rs = pst.executeQuery();
+
+		        if (rs.next()) {
+
+		            JOptionPane.showMessageDialog(
+		                    frmTheDevelopers,
+		                    "Welcome " + rs.getString("first_name") + "!");
+
+		            frmTheDevelopers.dispose();
+		            new DashboardPage().setVisible(true);
+
+		        } else {
+
+		            JOptionPane.showMessageDialog(
+		                    frmTheDevelopers,
+		                    "Invalid Username or Password!",
+		                    "Login Failed",
+		                    JOptionPane.ERROR_MESSAGE);
+		        }
+
+		        rs.close();
+		        pst.close();
+		        conn.close();
+
+		    } catch (Exception ex) {
+
+		        ex.printStackTrace();
+
+		        JOptionPane.showMessageDialog(
+		                frmTheDevelopers,
+		                ex.getMessage());
+		    }
+		});		LogInButton.setBounds(402, 193, 104, 22);
 		
 		// 👇 THIS LINE MAKES ENTER KEY WORK
 		frmTheDevelopers.getRootPane().setDefaultButton(LogInButton);
-
-				
-		JPanel TitleBarpanel = new JPanel();
-		TitleBarpanel.setBackground(new Color(70, 86, 41));
+		
+///////////////////////////////////////////////////////////////////////////////////	
+		//TitleBar		
+		JPanel TitleBarpanel = TitleBar.create(frmTheDevelopers);
 		TitleBarpanel.setBounds(0, 0, 700, 39);
 		frmTheDevelopers.getContentPane().add(TitleBarpanel);
-		TitleBarpanel.setLayout(null);
-		
-		// Load original close icon image
-		ImageIcon minimizeIcon = new ImageIcon("E:\\Business\\Chili Farming\\Button\\Minimize.jpg");
 
-		// Resize to match button size
-		Image minimg = minimizeIcon.getImage();
-		Image minresizedImg = minimg.getScaledInstance(30, 25, Image.SCALE_SMOOTH);
-		ImageIcon minresizedIcon = new ImageIcon(minresizedImg);
-
-		
-		JButton MinimizeButton = new JButton("");
-		MinimizeButton.setBounds(612, 0, 44, 39);
-		TitleBarpanel.add(MinimizeButton);
-
-		        // Set Icon
-		        MinimizeButton.setIcon(minresizedIcon);
-
-		        // Action = minimize window
-		        MinimizeButton.addActionListener(new ActionListener() {
-		            public void actionPerformed(ActionEvent e) {
-		                frmTheDevelopers.setState(JFrame.ICONIFIED);
-		    }
-		});
-		
-		        MinimizeButton.setFocusPainted(false);
-		        MinimizeButton.setBorderPainted(false);
-		        MinimizeButton.setContentAreaFilled(true);
-		        MinimizeButton.setBackground(new Color(70, 86, 41)); // normal title bar color
-
-		        MinimizeButton.addMouseListener(new java.awt.event.MouseAdapter() {
-
-		            public void mouseEntered(java.awt.event.MouseEvent evt) {
-		            	MinimizeButton.setBackground(Color.RED); // hover = red
-		            }
-
-		            public void mouseExited(java.awt.event.MouseEvent evt) {
-		            	MinimizeButton.setBackground(new Color(70, 86, 41)); // normal color
-		            }
-		        });
-		        
-	    // Load original close icon image
-		ImageIcon closeicon = new ImageIcon("E:\\Business\\Chili Farming\\Button\\CloseButton.jpg");
-
-		// Resize to match button size
-		Image closeimg = closeicon.getImage();
-		Image closeresizedImg = closeimg.getScaledInstance(30, 25, Image.SCALE_SMOOTH);
-		ImageIcon closeresizedIcon = new ImageIcon(closeresizedImg);		        
-		        
-		JButton XButton = new JButton("");
-		XButton.setBounds(656, 0, 44, 39);
-		TitleBarpanel.add(XButton);
-		
-		        // Set Icon
-				XButton.setIcon(closeresizedIcon);
-				
-				// Action = Close Window
-				XButton.addActionListener(new ActionListener() {
-				    public void actionPerformed(ActionEvent e) {
-				        frmTheDevelopers.dispose();
-				    }
-				});
-		
-				XButton.setFocusPainted(false);
-				XButton.setBorderPainted(false);
-				XButton.setContentAreaFilled(true);
-				XButton.setBackground(new Color(70, 86, 41)); // normal title bar color
-
-				XButton.addMouseListener(new java.awt.event.MouseAdapter() {
-
-				    public void mouseEntered(java.awt.event.MouseEvent evt) {
-				        XButton.setBackground(Color.RED); // hover = red
-				    }
-
-				    public void mouseExited(java.awt.event.MouseEvent evt) {
-				        XButton.setBackground(new Color(70, 86, 41)); // normal color
-				    }
-				});		
-				
-		// Store mouse click position
-		TitleBarpanel.addMouseListener(new java.awt.event.MouseAdapter() {
-		    public void mousePressed(java.awt.event.MouseEvent evt) {
-		        xMouse = evt.getX();
-		        yMouse = evt.getY();
-		    }
-		});
-
-		// Move frame while dragging
-		TitleBarpanel.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
-		    public void mouseDragged(java.awt.event.MouseEvent evt) {
-		        int x = evt.getXOnScreen();
-		        int y = evt.getYOnScreen();
-
-		        frmTheDevelopers.setLocation(x - xMouse, y - yMouse);
-		    }
-		});
-		
-		LoginPageBackgroundPictureLabel = new JLabel("New label");
+///////////////////////////////////////////////////////////////////////////////////		
+		//Close Button
+		JButton XButton =
+			    WindowButtons.createCloseButton(frmTheDevelopers);
+			XButton.setBounds(656, 0, 44, 39);
+			TitleBarpanel.add(XButton);
+			
+///////////////////////////////////////////////////////////////////////////////////		
+        //Minimize Button
+		JButton MinimizeButton =
+			    WindowButtons.createMinimizeButton(frmTheDevelopers);
+			MinimizeButton.setBounds(612, 0, 44, 39);
+			TitleBarpanel.add(MinimizeButton);
+			
+///////////////////////////////////////////////////////////////////////////////////		
+    	//Chili Background
+		LoginPageBackgroundPictureLabel = new JLabel("");
 		LoginPageBackgroundPictureLabel.setIcon(new ImageIcon("E:\\Business\\Chili Farming\\LoginPageBackgound\\photo-red-chili-plant-with-red-ripe-chills-chili-agricultural-plantation-farm_763111-64133.jpg"));
 		LoginPageBackgroundPictureLabel.setBounds(0, 2, 312, 430);
 		frmTheDevelopers.getContentPane().add(LoginPageBackgroundPictureLabel);
+		
+///////////////////////////////////////////////////////////////////////////////////		
+        //App Icon
+		frmTheDevelopers.setIconImage(AppIcon.getAppIcon());
+		
 	}
 }
